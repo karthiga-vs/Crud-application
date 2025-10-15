@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TeamTrack Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-flex">
+            <h1>TeamTrack Pro</h1>
+            <button id="toggleTheme" title="Toggle Dark/Light Mode"><i class="fa-solid fa-moon"></i></button>
+        </div>
+        <p class="subtitle">Build stronger teams. Visualize progress. Achieve goals.</p>
+        <p class="team-count">Total Team Members: <span id="totalCount">0</span></p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Add / Edit Form -->
+        <section class="form-section">
+            <h2>Add / Edit Team Member</h2>
+            <form id="employeeForm" class="form-card">
+                <input type="hidden" id="empId">
+                <input type="text" id="name" placeholder="Full Name" required>
+                <input type="email" id="email" placeholder="Email" required>
+                <input type="text" id="phone" placeholder="Phone" required>
+                <select id="role">
+                    <option value="">Select Role</option>
+                    <option value="Developer">Developer</option>
+                    <option value="Designer">Designer</option>
+                    <option value="Manager">Manager</option>
+                </select>
+                <input type="file" id="avatarFile" accept="image/*">
+                <button type="submit"><i class="fa-solid fa-plus"></i> Add Team Member</button>
+            </form>
+        </section>
+
+        <!-- Search & Sort -->
+        <section class="search-section">
+            <h2>Search & Sort</h2>
+            <input type="text" id="search" placeholder="Search by name, email, or phone...">
+            <div class="sort-buttons">
+                <button onclick="sortTable('name')">Sort by Name</button>
+                <button onclick="sortTable('email')">Sort by Email</button>
+                <button onclick="sortTable('phone')">Sort by Phone</button>
+            </div>
+        </section>
+
+        <!-- Team Cards -->
+        <section class="cards-section">
+            <h2>Team Members</h2>
+            <div id="empCards" class="cards-container"></div>
+        </section>
+    </main>
+
+    <!-- Toast Notifications -->
+    <div id="toast"></div>
+
+    <script src="main.js"></script>
+</body>
+</html>
